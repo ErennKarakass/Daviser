@@ -7,6 +7,7 @@ import java.util.function.Consumer;
 
 /** Reads the input files used to build the timetable. */
 public class FileDataReader {
+    private Set<String> knownRoomIds = Set.of();
 
     public FileDataReader() {
 
@@ -146,6 +147,7 @@ public class FileDataReader {
             }
             rooms.put(room.getId(), room);
         });
+        knownRoomIds = Set.copyOf(rooms.keySet());
         return new ArrayList<>(rooms.values());
     }
 
@@ -169,9 +171,55 @@ public class FileDataReader {
         return new Room(id, type, capacity, parseSlots(fields[3]));
     }
 
+    /** Room requests use the IDs from the most recent successful loadRooms call. */
     public List<SpecialRequest> loadRequests(String path, List<Session> sessions) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        Map<String, Session> sessionsById = new HashMap<>();
+        for (Session session : sessions) {
+            sessionsById.put(session.getId(), session);
+        }
+        List<SpecialRequest> requests = new ArrayList<>();
+        readRecords(path, line -> requests.add(parseRequest(line, sessionsById)));
+        return requests;
     }
+
+    private SpecialRequest parseRequest(String line, Map<String, Session> sessionsById) {
+        String[] fields = line.split(";", -1);
+        if (fields.length != 4) {
+            throw new IllegalArgumentException("Expected four request fields");
+        }
+        String sessionId = fields[0].strip();
+        String type = fields[1].strip();
+        String value = fields[2].strip();
+        String flag = fields[3].strip();
+        Session session = sessionsById.get(sessionId);
+        if (session == null) {
+            throw new IllegalArgumentException("Unknown session ID: " + sessionId);
+        }
+        if (!flag.equals("true") && !flag.equals("false")) {
+            throw new IllegalArgumentException("Mandatory flag must be true or false");
+        }
+        boolean mandatory = Boolean.parseBoolean(flag);
+        switch (type) {
+            case "FIXED_TIME" -> {
+                if (parseTimeSlot(value).getDuration() != session.getDuration()) {
+                    throw new IllegalArgumentException("Fixed interval must match the session duration");
+                }
+            }
+            case "SPECIFIC_ROOM" -> {
+                if (!knownRoomIds.contains(value)) {
+                    throw new IllegalArgumentException("Unknown room ID: " + value);
+                }
+            }
+            case "LAB_BEFORE_THEORY" -> {
+                if (!sessionId.endsWith("-L") || !value.equals("ALLOW") || mandatory) {
+                    throw new IllegalArgumentException("Lab-before-theory requires a lab session, ALLOW and false");
+                }
+            }
+            default -> throw new IllegalArgumentException("Unknown request type: " + type);
+        }
+        return new SpecialRequest(sessionId, type, value, mandatory);
+    }
+
     private TimeSlot parseTimeSlot(String text) {
         if (!text.matches("[1-5]@[0-9]{2}-[0-9]{2}")) {
             throw new IllegalArgumentException("Invalid time slot: " + text);

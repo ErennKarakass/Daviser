@@ -1,6 +1,6 @@
 import java.util.*;
 
-/** Will hold the canonical session list and manage validated assignments, moves and removals. */
+/** Holds the sessions used for all timetable operations. */
 public class Timetable {
     private List<Session> sessions;
 
@@ -13,7 +13,7 @@ public class Timetable {
     }
 
     public void setSessions(List<Session> sessions) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        this.sessions = new ArrayList<>(sessions);
     }
 
     public void assign(Session session, TimeSlot slot, Room room, ConstraintChecker checker) {

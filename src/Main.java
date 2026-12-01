@@ -4,6 +4,10 @@ import java.util.*;
 /** Runs the console menu for the timetable application. */
 public class Main {
     private Scanner input;
+    private Dataset dataset;
+
+    private record Dataset(Map<String, Instructor> instructors, List<Room> rooms, List<Course> courses,
+                           Timetable timetable, List<SpecialRequest> requests) {}
 
     public Main() {
         input = new Scanner(System.in);
@@ -28,7 +32,7 @@ public class Main {
     private void printMenu() {
         System.out.println("\nDEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM");
         System.out.println("Team 19 | Code v2 in progress");
-        System.out.println("1. Load instructor, room and course data");
+        System.out.println("1. Load instructor, room, course and constraint data");
         System.out.println("2. Generate timetable automatically");
         System.out.println("3. View timetable by year group");
         System.out.println("4. View all scheduled sessions");
@@ -43,31 +47,52 @@ public class Main {
     private void handleChoice(int choice) {
         if (choice == 1) {
             try {
-                FileDataReader reader = new FileDataReader();
-                Map<String, Instructor> instructors = reader.loadInstructors("data/instructors.txt");
-                for (Instructor instructor : instructors.values()) {
-                    System.out.println(instructor.getId() + " - " + instructor.getName());
-                }
-                List<Room> rooms = reader.loadRooms("data/rooms.csv");
-                for (Room room : rooms) {
-                    System.out.printf("%s - %s, %d seats%n", room.getId(), room.getType(), room.getCapacity());
-                }
-                List<Course> courses = reader.loadCourses("data/courses.csv", instructors);
-                for (Course course : courses) {
-                    Instructor teacher = course.getInstructor();
-                    System.out.printf("%s - %s - %s (%s)%n", course.getCode(), course.getTitle(),
-                            teacher.getName(), teacher.getId());
-                    for (Session session : course.createSessions()) {
-                        System.out.printf("  %s: %d h%n", session.getId(), session.getDuration());
-                    }
-                }
+                dataset = loadData();
+                System.out.printf("Dataset ready. Teaching blocks: %d. Scheduling requests: %d.%n",
+                        dataset.timetable().getSessions().size(), dataset.requests().size());
             } catch (UncheckedIOException ex) {
                 System.out.println(ex.getMessage());
+                System.out.println(dataset == null ? "No dataset loaded." : "Keeping the previous dataset.");
             }
         } else if (choice >= 2 && choice <= 8) {
             System.out.println("Option " + choice + " is still under development.");
         } else {
             System.out.println("Unknown option. Choose 0-8.");
         }
+    }
+
+    private Dataset loadData() {
+        FileDataReader reader = new FileDataReader();
+        Map<String, Instructor> instructors = reader.loadInstructors("data/instructors.txt");
+        for (Instructor instructor : instructors.values()) {
+            System.out.println(instructor.getId() + " - " + instructor.getName());
+        }
+
+        List<Room> rooms = reader.loadRooms("data/rooms.csv");
+        for (Room room : rooms) {
+            System.out.printf("%s - %s, %d seats%n", room.getId(), room.getType(), room.getCapacity());
+        }
+
+        List<Course> courses = reader.loadCourses("data/courses.csv", instructors);
+        List<Session> sessions = new ArrayList<>();
+        for (Course course : courses) {
+            Instructor teacher = course.getInstructor();
+            System.out.printf("%s - %s - %s (%s)%n", course.getCode(), course.getTitle(),
+                    teacher.getName(), teacher.getId());
+            for (Session session : course.createSessions()) {
+                sessions.add(session);
+                System.out.printf("  %s: %d h%n", session.getId(), session.getDuration());
+            }
+        }
+
+        List<SpecialRequest> requests = reader.loadRequests("data/constraints.txt", sessions);
+        for (SpecialRequest request : requests) {
+            System.out.printf("%s - %s %s (%s)%n", request.getSessionId(), request.getRequestType(),
+                    request.getValue(), request.isMandatory() ? "mandatory" : "preferred");
+        }
+
+        Timetable timetable = new Timetable();
+        timetable.setSessions(sessions);
+        return new Dataset(instructors, rooms, courses, timetable, requests);
     }
 }
