@@ -3,6 +3,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.function.Consumer;
 
 /** Reads the input files used to build the timetable. */
 public class FileDataReader {
@@ -12,6 +13,18 @@ public class FileDataReader {
     }
 
     public Map<String, Instructor> loadInstructors(String path) {
+        Map<String, Instructor> instructors = new LinkedHashMap<>();
+        readRecords(path, line -> {
+            Instructor instructor = parseInstructor(line);
+            if (instructors.containsKey(instructor.getId())) {
+                throw new IllegalArgumentException("Duplicate instructor ID " + instructor.getId());
+            }
+            instructors.put(instructor.getId(), instructor);
+        });
+        return instructors;
+    }
+
+    private void readRecords(String path, Consumer<String> addRecord) {
         List<String> lines;
         try {
             lines = Files.readAllLines(Path.of(path));
@@ -19,7 +32,7 @@ public class FileDataReader {
             throw new UncheckedIOException("Cannot read " + path, ex);
         }
 
-        Map<String, Instructor> instructors = new LinkedHashMap<>();
+        int loaded = 0;
         int skipped = 0;
         for (int i = 0; i < lines.size(); i++) {
             String line = lines.get(i).strip();
@@ -27,18 +40,14 @@ public class FileDataReader {
                 continue;
             }
             try {
-                Instructor instructor = parseInstructor(line);
-                if (instructors.containsKey(instructor.getId())) {
-                    throw new IllegalArgumentException("Duplicate instructor ID " + instructor.getId());
-                }
-                instructors.put(instructor.getId(), instructor);
+                addRecord.accept(line);
+                loaded++;
             } catch (IllegalArgumentException ex) {
                 skipped++;
                 System.out.printf("%s, line %d: %s. Record skipped.%n", path, i + 1, ex.getMessage());
             }
         }
-        System.out.printf("%s: %d loaded, %d skipped.%n", path, instructors.size(), skipped);
-        return instructors;
+        System.out.printf("%s: %d loaded, %d skipped.%n", path, loaded, skipped);
     }
 
     private Instructor parseInstructor(String line) {
@@ -73,7 +82,40 @@ public class FileDataReader {
     }
 
     public List<Room> loadRooms(String path) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        Map<String, Room> rooms = new LinkedHashMap<>();
+        readRecords(path, line -> {
+            Room room = parseRoom(line);
+            if (rooms.containsKey(room.getId())) {
+                throw new IllegalArgumentException("Duplicate room ID " + room.getId());
+            }
+            rooms.put(room.getId(), room);
+        });
+        return new ArrayList<>(rooms.values());
+    }
+
+    private Room parseRoom(String line) {
+        String[] fields = line.split(",", -1);
+        if (fields.length != 4) {
+            throw new IllegalArgumentException("Expected four room fields");
+        }
+        String id = fields[0].strip();
+        String type = fields[1].strip();
+        if (id.isEmpty()) {
+            throw new IllegalArgumentException("Missing room ID");
+        }
+        if (!type.equals("Classroom") && !type.equals("Laboratory")) {
+            throw new IllegalArgumentException("Unknown room type: " + type);
+        }
+        int capacity;
+        try {
+            capacity = Integer.parseInt(fields[2].strip());
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("Invalid room capacity: " + fields[2].strip(), ex);
+        }
+        if (capacity < 1) {
+            throw new IllegalArgumentException("Room capacity must be positive");
+        }
+        return new Room(id, type, capacity, parseSlots(fields[3]));
     }
 
     public List<SpecialRequest> loadRequests(String path, List<Session> sessions) {

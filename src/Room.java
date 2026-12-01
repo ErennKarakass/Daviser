@@ -10,7 +10,10 @@ public class Room {
     public Room(String id, String type, int capacity) {
         this.id = id; this.type = type; this.capacity = capacity; unavailableSlots = new ArrayList<>();
     }
-
+    public Room(String id, String type, int capacity, List<TimeSlot> unavailableSlots) {
+        this(id, type, capacity);
+        this.unavailableSlots.addAll(unavailableSlots);
+    }
     public String getId() {
         return id;
     }
@@ -28,6 +31,11 @@ public class Room {
     }
 
     public boolean isAvailable(TimeSlot slot) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        for (TimeSlot unavailable : unavailableSlots) {
+            if (unavailable.overlapsWith(slot)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
