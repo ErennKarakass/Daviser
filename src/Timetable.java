@@ -17,7 +17,14 @@ public class Timetable {
     }
 
     public void assign(Session session, TimeSlot slot, Room room, ConstraintChecker checker) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        if (!sessions.contains(session) || session.isAssigned()) {
+            throw new IllegalArgumentException("Select an unassigned session from this timetable.");
+        }
+        List<String> problems = checker.checkHard(session, slot, room);
+        if (!problems.isEmpty()) {
+            throw new IllegalArgumentException(String.join("; ", problems));
+        }
+        session.setAssignment(slot, room);
     }
 
     public void modifyAssignment(Session session, TimeSlot slot, Room room, ConstraintChecker checker) {

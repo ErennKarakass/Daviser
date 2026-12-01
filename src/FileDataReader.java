@@ -73,7 +73,7 @@ public class FileDataReader {
             return slots;
         }
         for (String value : field.split("\\|", -1)) {
-            slots.add(parseTimeSlot(value.strip()));
+            slots.add(TimeSlot.parse(value.strip()));
         }
         return slots;
     }
@@ -201,7 +201,7 @@ public class FileDataReader {
         boolean mandatory = Boolean.parseBoolean(flag);
         switch (type) {
             case "FIXED_TIME" -> {
-                if (parseTimeSlot(value).getDuration() != session.getDuration()) {
+                if (TimeSlot.parse(value).getDuration() != session.getDuration()) {
                     throw new IllegalArgumentException("Fixed interval must match the session duration");
                 }
             }
@@ -218,18 +218,5 @@ public class FileDataReader {
             default -> throw new IllegalArgumentException("Unknown request type: " + type);
         }
         return new SpecialRequest(sessionId, type, value, mandatory);
-    }
-
-    private TimeSlot parseTimeSlot(String text) {
-        if (!text.matches("[1-5]@[0-9]{2}-[0-9]{2}")) {
-            throw new IllegalArgumentException("Invalid time slot: " + text);
-        }
-
-        String[] parts = text.split("[@-]");
-        int day = Integer.parseInt(parts[0]);
-        int start = Integer.parseInt(parts[1]);
-        int end = Integer.parseInt(parts[2]);
-
-        return new TimeSlot(day, start, end - start);
     }
 }

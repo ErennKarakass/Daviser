@@ -23,6 +23,10 @@ public class SpecialRequest {
         return value;
     }
 
+    public boolean isMandatoryFor(Session session, String type) {
+        return mandatory && sessionId.equals(session.getId()) && requestType.equals(type);
+    }
+
     public boolean isMandatory() {
         return mandatory;
     }

@@ -1,6 +1,6 @@
 import java.util.*;
 
-/** Stores room identity, type, capacity and availability; suitability checks are planned. */
+/** Stores room type, capacity and unavailable hours. */
 public class Room {
     private String id;
     private String type;
@@ -27,7 +27,7 @@ public class Room {
     }
 
     public boolean isSuitableFor(Session session) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        return type.equals(session.getRequiredRoomType()) && capacity >= session.getCourse().getStudents();
     }
 
     public boolean isAvailable(TimeSlot slot) {

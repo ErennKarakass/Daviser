@@ -31,7 +31,7 @@ public class Main {
 
     private void printMenu() {
         System.out.println("\nDEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM");
-        System.out.println("Team 19 | Code v2 in progress");
+        System.out.println("Team 19 | Code v3");
         System.out.println("1. Load instructor, room, course and constraint data");
         System.out.println("2. Generate timetable automatically");
         System.out.println("3. View timetable by year group");
@@ -54,7 +54,27 @@ public class Main {
                 System.out.println(ex.getMessage());
                 System.out.println(dataset == null ? "No dataset loaded." : "Keeping the previous dataset.");
             }
-        } else if (choice >= 2 && choice <= 8) {
+        } else if (choice == 2) {
+            if (dataset == null) {
+                System.out.println("Load data with option 1 first.");
+                return;
+            }
+            Timetable timetable = dataset.timetable();
+            ConstraintChecker checker = new ConstraintChecker(timetable, dataset.requests());
+            Scheduler scheduler = new Scheduler(timetable, checker, dataset.rooms(), dataset.requests());
+            scheduler.generateTimetable();
+            for (Session session : timetable.getSessions()) {
+                if (session.isAssigned()) {
+                    System.out.printf("%s | %s | %s%n", session.getId(), session.getAssignedSlot(),
+                            session.getAssignedRoom().getId());
+                }
+            }
+            scheduler.getFailures().forEach((session, reason) ->
+                    System.out.printf("%s | %s%n", session.getId(), reason));
+            int unscheduled = scheduler.getFailures().size();
+            System.out.printf("Scheduled: %d. Unscheduled: %d.%n", timetable.getSessions().size() - unscheduled,
+                    unscheduled);
+        } else if (choice >= 3 && choice <= 8) {
             System.out.println("Option " + choice + " is still under development.");
         } else {
             System.out.println("Unknown option. Choose 0-8.");
