@@ -26,6 +26,13 @@ public class Scheduler {
         for (Session session : schedulingOrder()) {
             schedule(session);
         }
+        for (Session session : timetable.getSessions()) {
+            if (session.isAssigned()) {
+                for (String warning : checker.checkSoft(session, session.getAssignedSlot(), session.getAssignedRoom())) {
+                    warnings.add(session.getId() + " | " + warning);
+                }
+            }
+        }
     }
 
     private List<Session> schedulingOrder() {

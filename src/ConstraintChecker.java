@@ -73,6 +73,59 @@ public class ConstraintChecker {
     }
 
     public List<String> checkSoft(Session session, TimeSlot slot, Room room) {
-        throw new UnsupportedOperationException("Soft preferences are planned for a later version.");
+        List<String> warnings = new ArrayList<>();
+        Instructor teacher = session.getCourse().getInstructor();
+        if (!teacher.prefers(slot)) {
+            warnings.add("SC-02 outside the preferred hours of " + teacher.getName());
+        }
+        boolean allowLabFirst = false;
+        for (SpecialRequest request : requests) {
+            if (request.isMandatory() || !request.getSessionId().equals(session.getId())) {
+                continue;
+            }
+            switch (request.getRequestType()) {
+                case "LAB_BEFORE_THEORY" -> allowLabFirst = true;
+                case "FIXED_TIME" -> {
+                    if (!slot.sameInterval(TimeSlot.parse(request.getValue()))) {
+                        warnings.add("Preferred time " + request.getValue() + " was not used");
+                    }
+                }
+                case "SPECIFIC_ROOM" -> {
+                    if (!room.getId().equals(request.getValue())) {
+                        warnings.add("Placed outside preferred room " + request.getValue());
+                    }
+                }
+            }
+        }
+        int previousEnd = -1;
+        for (Session other : timetable.getSessions()) {
+            if (other == session || other.getCourse().getYear() != session.getCourse().getYear()) {
+                continue;
+            }
+            boolean pairedTheory = other.getId().equals(session.getCourse().getCode() + "-T");
+            if (!allowLabFirst && pairedTheory && session.getRequiredRoomType().equals("Laboratory")) {
+                if (!other.isAssigned()) {
+                    warnings.add("SC-01 theory session is unassigned");
+                } else {
+                    TimeSlot theory = other.getAssignedSlot();
+                    if (theory.getDay() > slot.getDay() || (theory.getDay() == slot.getDay()
+                            && theory.getStartHour() + theory.getDuration() > slot.getStartHour())) {
+                        warnings.add("SC-01 lab precedes the end of its theory session");
+                    }
+                }
+            }
+            if (other.isAssigned() && other.getAssignedSlot().getDay() == slot.getDay()) {
+                TimeSlot earlier = other.getAssignedSlot();
+                int end = earlier.getStartHour() + earlier.getDuration();
+                if (end <= slot.getStartHour()) {
+                    previousEnd = Math.max(previousEnd, end);
+                }
+            }
+        }
+        if (previousEnd >= 0 && previousEnd < slot.getStartHour()) {
+            int gap = slot.getStartHour() - previousEnd;
+            warnings.add("SC-03 year-group gap before this block: " + gap + " h");
+        }
+        return warnings;
     }
 }

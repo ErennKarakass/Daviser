@@ -8,6 +8,7 @@ import java.util.function.Consumer;
 /** Reads the input files used to build the timetable. */
 public class FileDataReader {
     private Set<String> knownRoomIds = Set.of();
+    private final List<String> warnings = new ArrayList<>();
 
     public FileDataReader() {
 
@@ -23,6 +24,10 @@ public class FileDataReader {
             instructors.put(instructor.getId(), instructor);
         });
         return instructors;
+    }
+
+    public List<String> getWarnings() {
+        return List.copyOf(warnings);
     }
 
     private void readRecords(String path, Consumer<String> addRecord) {
@@ -45,7 +50,9 @@ public class FileDataReader {
                 loaded++;
             } catch (IllegalArgumentException ex) {
                 skipped++;
-                System.out.printf("%s, line %d: %s. Record skipped.%n", path, i + 1, ex.getMessage());
+                String warning = "%s, line %d: %s. Record skipped.".formatted(path, i + 1, ex.getMessage());
+                warnings.add(warning);
+                System.out.println(warning);
             }
         }
         System.out.printf("%s: %d loaded, %d skipped.%n", path, loaded, skipped);

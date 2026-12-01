@@ -1,6 +1,6 @@
 # Department Course Timetable Management System
 
-SENG 271 Team 19: a Java console project for automatically creating department weekly timetables. **Code v3** loads the four input files and generates a timetable using mandatory constraints.
+SENG 271 Team 19: a Java console project for automatically creating department weekly timetables. **Code v4** loads the four input files, generates a timetable, displays weekly results by year and explains unassigned sessions.
 
 ## Team
 | Name | GitHub |
@@ -12,7 +12,7 @@ SENG 271 Team 19: a Java console project for automatically creating department w
 JDK 21 (proposed common baseline) or JDK 25. Both members must use the same major version. No external Java libraries.
 
 ## Run in IntelliJ
-Open the repository folder in IntelliJ IDEA and set the Project SDK to JDK 21 or 25. Mark `src` as Sources Root. Run `Main.main` with the repository root as the working directory. Enter `1` to load the data, `2` to generate the timetable, then `0` to exit.
+Open the repository folder in IntelliJ IDEA and set the Project SDK to JDK 21 or 25. Mark `src` as Sources Root. Run `Main.main` with the repository root as the working directory. Enter `1` to load data and `2` to generate the timetable. Enter `3` and then `2` to see Year 2. Enter `4` for all scheduled sessions, `5` for unassigned sessions and warnings, and `0` to exit.
 
 ## Compile and run from the repository root
 ```bash
@@ -25,6 +25,10 @@ The instructor also requests a terminal run by each member. No IDE files are nee
 For the included files, option 2 places SENG201-T in A101 on Tuesday from 09:00 to 12:00. SENG201-L needs a laboratory for 55 students. The largest available laboratory seats 50, so the program lists the lab as unscheduled with the reason `NO ROOM`. Running option 2 again recomputes the assignments.
 
 The scheduler handles mandatory fixed times before flexible sessions. It tries each permitted time and room, checking instructor, room and year-group clashes, working hours, capacity, room type, availability and mandatory requests. It reports a reason for each unassigned session.
+
+## Checkpoint 2 tests
+
+Run `Checkpoint2Tests.main` in IntelliJ, or run `java -cp out Checkpoint2Tests` after compiling. The test driver constructs seven small cases in memory and prints their actual decisions. The last line of a successful run is `Passed 7/7 checks.` The main application reads the four files under `data/`.
 
 ## Menu
 | Option | Feature |
@@ -78,12 +82,12 @@ Code v1 is published: [Release notes](https://github.com/ErennKarakass/Daviser/r
 
 ## Limitations
 
-Menu options 3–8 are pending. Preference ranking and warnings, separate timetable views, manual changes and file export are planned. First-fit placement can leave a session unscheduled even when a different arrangement could fit it.
+Options 1–5 work. The year view covers Monday to Friday in one-hour rows. Option 5 shows the reasons sessions were left out, warnings about the final placements, and any skipped input records. Preference-based candidate ranking, manual changes, classroom-request drafts and file export are planned for later versions. First-fit placement can leave a session unscheduled even when a different arrangement could fit it.
 
 ## AI use
 
 ChatGPT (Codex) assisted with document revision, design,
-Java skeleton generation, input readers, scheduling code and checks in the assistant
+Java skeleton generation, input readers, scheduling and report code, and test cases run in the assistant
 environment. These checks are separate from student
 testing. Both team members are responsible for reviewing,
 understanding and validating the submitted work.
