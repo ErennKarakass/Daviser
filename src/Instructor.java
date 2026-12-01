@@ -1,6 +1,6 @@
 import java.util.*;
 
-/** Stores instructor identity, unavailability and preferences; availability logic is planned. */
+/** Stores an instructor's identity, unavailable hours and preferred teaching hours. */
 public class Instructor {
     private String id;
     private String name;
@@ -8,7 +8,14 @@ public class Instructor {
     private List<TimeSlot> preferredSlots;
 
     public Instructor(String id, String name) {
-        this.id = id; this.name = name; unavailableSlots = new ArrayList<>(); preferredSlots = new ArrayList<>();
+        this(id, name, List.of(), List.of());
+    }
+
+    public Instructor(String id, String name, List<TimeSlot> unavailableSlots, List<TimeSlot> preferredSlots) {
+        this.id = id;
+        this.name = name;
+        this.unavailableSlots = List.copyOf(unavailableSlots);
+        this.preferredSlots = List.copyOf(preferredSlots);
     }
 
     public String getId() {
@@ -20,10 +27,23 @@ public class Instructor {
     }
 
     public boolean isAvailable(TimeSlot slot) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        for (TimeSlot unavailable : unavailableSlots) {
+            if (unavailable.overlapsWith(slot)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public boolean prefers(TimeSlot slot) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        for (TimeSlot preferred : preferredSlots) {
+            int preferredEnd = preferred.getStartHour() + preferred.getDuration();
+            int slotEnd = slot.getStartHour() + slot.getDuration();
+            if (preferred.getDay() == slot.getDay()
+                    && preferred.getStartHour() <= slot.getStartHour() && slotEnd <= preferredEnd) {
+                return true;
+            }
+        }
+        return preferredSlots.isEmpty();
     }
 }

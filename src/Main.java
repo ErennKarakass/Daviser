@@ -1,6 +1,7 @@
+import java.io.UncheckedIOException;
 import java.util.*;
 
-/** Runs the console menu, handles invalid input and exits cleanly; feature options are visibly unfinished. */
+/** Runs the console menu for the timetable application. */
 public class Main {
     private Scanner input;
 
@@ -26,8 +27,8 @@ public class Main {
 
     private void printMenu() {
         System.out.println("\nDEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM");
-        System.out.println("Team 19 | Code v1 - Project skeleton");
-        System.out.println("1. Load input data");
+        System.out.println("Team 19 | Code v2 in progress");
+        System.out.println("1. Load instructor data");
         System.out.println("2. Generate timetable automatically");
         System.out.println("3. View timetable by year group");
         System.out.println("4. View all scheduled sessions");
@@ -40,8 +41,17 @@ public class Main {
     }
 
     private void handleChoice(int choice) {
-        if (choice >= 1 && choice <= 8) {
-            System.out.println("Option " + choice + ": not implemented in Code v1.");
+        if (choice == 1) {
+            try {
+                Map<String, Instructor> instructors = new FileDataReader().loadInstructors("data/instructors.txt");
+                for (Instructor instructor : instructors.values()) {
+                    System.out.println(instructor.getId() + " - " + instructor.getName());
+                }
+            } catch (UncheckedIOException ex) {
+                System.out.println(ex.getMessage());
+            }
+        } else if (choice >= 2 && choice <= 8) {
+            System.out.println("Option " + choice + " is still under development.");
         } else {
             System.out.println("Unknown option. Choose 0-8.");
         }
