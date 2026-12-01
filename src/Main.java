@@ -28,7 +28,7 @@ public class Main {
     private void printMenu() {
         System.out.println("\nDEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM");
         System.out.println("Team 19 | Code v2 in progress");
-        System.out.println("1. Load instructor and room data");
+        System.out.println("1. Load instructor, room and course data");
         System.out.println("2. Generate timetable automatically");
         System.out.println("3. View timetable by year group");
         System.out.println("4. View all scheduled sessions");
@@ -51,6 +51,15 @@ public class Main {
                 List<Room> rooms = reader.loadRooms("data/rooms.csv");
                 for (Room room : rooms) {
                     System.out.printf("%s - %s, %d seats%n", room.getId(), room.getType(), room.getCapacity());
+                }
+                List<Course> courses = reader.loadCourses("data/courses.csv", instructors);
+                for (Course course : courses) {
+                    Instructor teacher = course.getInstructor();
+                    System.out.printf("%s - %s - %s (%s)%n", course.getCode(), course.getTitle(),
+                            teacher.getName(), teacher.getId());
+                    for (Session session : course.createSessions()) {
+                        System.out.printf("  %s: %d h%n", session.getId(), session.getDuration());
+                    }
                 }
             } catch (UncheckedIOException ex) {
                 System.out.println(ex.getMessage());

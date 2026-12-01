@@ -78,7 +78,63 @@ public class FileDataReader {
     }
 
     public List<Course> loadCourses(String path, Map<String, Instructor> instructors) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+        Map<String, Course> courses = new LinkedHashMap<>();
+        readRecords(path, line -> {
+            Course course = parseCourse(line, instructors);
+            if (courses.containsKey(course.getCode())) {
+                throw new IllegalArgumentException("Duplicate course code " + course.getCode());
+            }
+            courses.put(course.getCode(), course);
+        });
+        return new ArrayList<>(courses.values());
+    }
+
+    private Course parseCourse(String line, Map<String, Instructor> instructors) {
+        String[] fields = line.split(",", -1);
+        if (fields.length != 7) {
+            throw new IllegalArgumentException("Expected seven course fields");
+        }
+        String code = fields[0].strip();
+        String title = fields[1].strip();
+        if (code.isEmpty() || title.isEmpty()) {
+            throw new IllegalArgumentException("Missing course code or title");
+        }
+        if (title.contains("\"") || title.contains(";")) {
+            throw new IllegalArgumentException("Unexpected delimiter or quote in course title");
+        }
+
+        String instructorId = fields[3].strip();
+        Instructor instructor = instructors.get(instructorId);
+        if (instructor == null) {
+            throw new IllegalArgumentException("Unknown instructor ID: " + instructorId);
+        }
+
+        int year = readInteger(fields[2], "year");
+        int theoryHours = readInteger(fields[4], "theory hours");
+        int labHours = readInteger(fields[5], "lab hours");
+        int students = readInteger(fields[6], "student count");
+        if (year < 1 || year > 4) {
+            throw new IllegalArgumentException("Course year must be between 1 and 4");
+        }
+        if (theoryHours < 0 || theoryHours > 8 || labHours < 0 || labHours > 8) {
+            throw new IllegalArgumentException("Theory and lab hours must each be between 0 and 8");
+        }
+        if (theoryHours == 0 && labHours == 0) {
+            throw new IllegalArgumentException("A course needs a theory or lab session");
+        }
+        if (students < 1) {
+            throw new IllegalArgumentException("Student count must be positive");
+        }
+        return new Course(code, title, year, instructor, theoryHours, labHours, students);
+    }
+
+    private int readInteger(String field, String label) {
+        String value = field.strip();
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("Invalid " + label + ": " + value, ex);
+        }
     }
 
     public List<Room> loadRooms(String path) {
@@ -106,12 +162,7 @@ public class FileDataReader {
         if (!type.equals("Classroom") && !type.equals("Laboratory")) {
             throw new IllegalArgumentException("Unknown room type: " + type);
         }
-        int capacity;
-        try {
-            capacity = Integer.parseInt(fields[2].strip());
-        } catch (NumberFormatException ex) {
-            throw new IllegalArgumentException("Invalid room capacity: " + fields[2].strip(), ex);
-        }
+        int capacity = readInteger(fields[2], "room capacity");
         if (capacity < 1) {
             throw new IllegalArgumentException("Room capacity must be positive");
         }
