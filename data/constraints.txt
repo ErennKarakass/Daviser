@@ -1,0 +1,2 @@
+# sessionId;requestType;value;mandatory
+SENG201-T;FIXED_TIME;2@09-12;true
