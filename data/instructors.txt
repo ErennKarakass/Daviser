@@ -1,2 +1,6 @@
 # id;name;unavailableSlots;preferredSlots
+I01;Dr. Kaya;-;1@09-17|2@09-17|3@09-17
 I02;Dr. Demir;1@09-12|5@09-17;2@09-12
+I03;Dr. Yildiz;-;3@13-16
+I04;Dr. Sahin;5@09-17;-
+I05;Dr. Aksoy;-;1@09-12|2@09-12

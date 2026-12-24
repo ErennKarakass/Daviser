@@ -103,6 +103,10 @@ public class ReportWriter {
     }
 
     public void saveAll(Timetable timetable, Scheduler scheduler, String directory) {
+        saveAll(timetable, scheduler, directory, List.of());
+    }
+
+    public void saveAll(Timetable timetable, Scheduler scheduler, String directory, List<String> inputWarnings) {
         Path dir = Path.of(directory);
         try {
             Files.createDirectories(dir);
@@ -111,7 +115,9 @@ public class ReportWriter {
             Files.writeString(dir.resolve("scheduled_sessions.txt"), renderScheduled(timetable));
 
             // 2. Unscheduled sessions and warnings
-            Files.writeString(dir.resolve("problems_and_warnings.txt"), renderProblems(scheduler));
+            StringBuilder problems = new StringBuilder(renderProblems(scheduler));
+            for (String warning : inputWarnings) problems.append("Input warning | ").append(warning).append('\n');
+            Files.writeString(dir.resolve("problems_and_warnings.txt"), problems.toString());
 
             // 3. Weekly timetable per year group (1-4)
             StringBuilder allYears = new StringBuilder();
@@ -125,15 +131,9 @@ public class ReportWriter {
             for (Session session : scheduled(timetable)) {
                 Course c = session.getCourse();
                 Instructor inst = c.getInstructor();
-                csv.append("%s,\"%s\",%d,%s,\"%s\",\"%s\",%s%n".formatted(
-                        session.getId(),
-                        c.getTitle(),
-                        c.getYear(),
-                        inst.getId(),
-                        inst.getName(),
-                        session.getAssignedSlot(),
-                        session.getAssignedRoom().getId()
-                ));
+                List<String> fields = List.of(session.getId(), c.getTitle(), Integer.toString(c.getYear()),
+                        inst.getId(), inst.getName(), session.getAssignedSlot().toString(), session.getAssignedRoom().getId());
+                csv.append(String.join(",", fields.stream().map(ReportWriter::csvField).toList())).append('\n');
             }
             Files.writeString(dir.resolve("timetable.csv"), csv.toString());
 
@@ -141,5 +141,9 @@ public class ReportWriter {
         } catch (IOException ex) {
             throw new IllegalStateException("Could not save reports to " + directory + ": " + ex.getMessage(), ex);
         }
+    }
+
+    private static String csvField(String value) {
+        return "\"" + value.replace("\"", "\"\"") + "\"";
     }
 }
