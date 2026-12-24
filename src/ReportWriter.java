@@ -1,8 +1,14 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
-/** Builds the console views from the current timetable and scheduler results. */
+/** Builds the console views and exports files from the current timetable and scheduler results. */
 public class ReportWriter {
     private static final String[] DAYS = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday"};
+
+    public ReportWriter() {
+    }
 
     public String renderYear(Timetable timetable, int year) {
         if (year < 1 || year > 4) {
@@ -97,6 +103,43 @@ public class ReportWriter {
     }
 
     public void saveAll(Timetable timetable, Scheduler scheduler, String directory) {
-        throw new UnsupportedOperationException("File export is planned for Code v6.");
+        Path dir = Path.of(directory);
+        try {
+            Files.createDirectories(dir);
+
+            // 1. All scheduled sessions
+            Files.writeString(dir.resolve("scheduled_sessions.txt"), renderScheduled(timetable));
+
+            // 2. Unscheduled sessions and warnings
+            Files.writeString(dir.resolve("problems_and_warnings.txt"), renderProblems(scheduler));
+
+            // 3. Weekly timetable per year group (1-4)
+            StringBuilder allYears = new StringBuilder();
+            for (int year = 1; year <= 4; year++) {
+                allYears.append(renderYear(timetable, year)).append("\n");
+            }
+            Files.writeString(dir.resolve("timetable_by_year.txt"), allYears.toString());
+
+            // 4. CSV export for easy inspection in Excel
+            StringBuilder csv = new StringBuilder("SessionID,CourseTitle,Year,InstructorID,InstructorName,TimeSlot,RoomID\n");
+            for (Session session : scheduled(timetable)) {
+                Course c = session.getCourse();
+                Instructor inst = c.getInstructor();
+                csv.append("%s,\"%s\",%d,%s,\"%s\",\"%s\",%s%n".formatted(
+                        session.getId(),
+                        c.getTitle(),
+                        c.getYear(),
+                        inst.getId(),
+                        inst.getName(),
+                        session.getAssignedSlot(),
+                        session.getAssignedRoom().getId()
+                ));
+            }
+            Files.writeString(dir.resolve("timetable.csv"), csv.toString());
+
+            System.out.println("Reports saved successfully to: " + dir.toAbsolutePath());
+        } catch (IOException ex) {
+            throw new IllegalStateException("Could not save reports to " + directory + ": " + ex.getMessage(), ex);
+        }
     }
 }
