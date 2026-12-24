@@ -1,12 +1,8 @@
 import java.util.*;
 
-/** Holds the sessions used for all timetable operations. */
+/** Owns the teaching blocks and validates changes before updating an assignment. */
 public class Timetable {
-    private List<Session> sessions;
-
-    public Timetable() {
-        sessions = new ArrayList<>();
-    }
+    private List<Session> sessions = new ArrayList<>();
 
     public List<Session> getSessions() {
         return Collections.unmodifiableList(sessions);
@@ -17,9 +13,14 @@ public class Timetable {
     }
 
     public void assign(Session session, TimeSlot slot, Room room, ConstraintChecker checker) {
-        if (!sessions.contains(session) || session.isAssigned()) {
-            throw new IllegalArgumentException("Select an unassigned session from this timetable.");
+        if (session.isAssigned()) {
+            throw new IllegalArgumentException("The session already has an assignment.");
         }
+        modifyAssignment(session, slot, room, checker);
+    }
+
+    public void modifyAssignment(Session session, TimeSlot slot, Room room, ConstraintChecker checker) {
+        requireSession(session);
         List<String> problems = checker.checkHard(session, slot, room);
         if (!problems.isEmpty()) {
             throw new IllegalArgumentException(String.join("; ", problems));
@@ -27,11 +28,14 @@ public class Timetable {
         session.setAssignment(slot, room);
     }
 
-    public void modifyAssignment(Session session, TimeSlot slot, Room room, ConstraintChecker checker) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+    public void removeAssignment(Session session) {
+        requireSession(session);
+        session.clearAssignment();
     }
 
-    public void removeAssignment(Session session) {
-        throw new UnsupportedOperationException("Planned feature: not implemented in Code v1.");
+    private void requireSession(Session session) {
+        if (!sessions.contains(session)) {
+            throw new IllegalArgumentException("Select a session from this timetable.");
+        }
     }
 }

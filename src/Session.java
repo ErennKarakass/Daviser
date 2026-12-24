@@ -1,6 +1,6 @@
 import java.util.*;
 
-/** Stores one teaching block and its optional assignment; only the planned validated Timetable operations may assign it in the user workflow. */
+/** Stores one teaching block and its optional assignment; Timetable validates placements and changes. */
 public class Session {
     private Course course;
     private String type;

@@ -72,7 +72,7 @@ public class ConstraintChecker {
         return problems;
     }
 
-    public List<String> checkSoft(Session session, TimeSlot slot, Room room) {
+    private List<String> preferenceWarnings(Session session, TimeSlot slot, Room room) {
         List<String> warnings = new ArrayList<>();
         Instructor teacher = session.getCourse().getInstructor();
         if (!teacher.prefers(slot)) {
@@ -97,7 +97,6 @@ public class ConstraintChecker {
                 }
             }
         }
-        int previousEnd = -1;
         for (Session other : timetable.getSessions()) {
             if (other == session || other.getCourse().getYear() != session.getCourse().getYear()) {
                 continue;
@@ -114,17 +113,95 @@ public class ConstraintChecker {
                     }
                 }
             }
-            if (other.isAssigned() && other.getAssignedSlot().getDay() == slot.getDay()) {
-                TimeSlot earlier = other.getAssignedSlot();
-                int end = earlier.getStartHour() + earlier.getDuration();
-                if (end <= slot.getStartHour()) {
-                    previousEnd = Math.max(previousEnd, end);
+        }
+        return warnings;
+    }
+
+    int preferenceMisses(Session session, TimeSlot slot, Room room) {
+        int misses = preferenceWarnings(session, slot, room).size();
+        // A fixed lab can already be on the timetable when its flexible theory is evaluated.
+        if (session.getRequiredRoomType().equals("Classroom")) {
+            for (Session lab : timetable.getSessions()) {
+                if (lab.getCourse() != session.getCourse() || !lab.isAssigned()
+                        || !lab.getRequiredRoomType().equals("Laboratory")) {
+                    continue;
+                }
+                boolean allowLabFirst = requests.stream().anyMatch(r -> r.getSessionId().equals(lab.getId())
+                        && r.getRequestType().equals("LAB_BEFORE_THEORY"));
+                TimeSlot labSlot = lab.getAssignedSlot();
+                if (!allowLabFirst && (slot.getDay() > labSlot.getDay() ||
+                        (slot.getDay() == labSlot.getDay() && slot.getStartHour() + slot.getDuration() > labSlot.getStartHour()))) {
+                    misses++;
                 }
             }
         }
+        return misses;
+    }
+
+    // The change in empty hours between the first and last class on the candidate day.
+    // A negative value fills an existing gap. Call after checking hard feasibility.
+    int changeInGapHours(Session session, TimeSlot slot) {
+        int first = 17;
+        int last = 9;
+        for (Session other : timetable.getSessions()) {
+            if (other == session || !other.isAssigned() || other.getCourse().getYear() != session.getCourse().getYear()) {
+                continue;
+            }
+            TimeSlot existing = other.getAssignedSlot();
+            if (existing.getDay() == slot.getDay()) {
+                first = Math.min(first, existing.getStartHour());
+                last = Math.max(last, existing.getStartHour() + existing.getDuration());
+            }
+        }
+        if (first >= last) return 0;
+        int newFirst = Math.min(first, slot.getStartHour());
+        int newLast = Math.max(last, slot.getStartHour() + slot.getDuration());
+        return (newLast - newFirst) - (last - first) - slot.getDuration();
+    }
+
+    /** Preview the moved block and any new warning it introduces for a neighbouring block. */
+    public List<String> previewMove(Session target, TimeSlot slot, Room room) {
+        List<String> previous = new ArrayList<>();
+        for (Session other : timetable.getSessions()) {
+            if (other != target && other.isAssigned()) {
+                for (String warning : checkSoft(other, other.getAssignedSlot(), other.getAssignedRoom())) {
+                    previous.add(other.getId() + " | " + warning);
+                }
+            }
+        }
+        TimeSlot oldSlot = target.getAssignedSlot();
+        Room oldRoom = target.getAssignedRoom();
+        try {
+            target.setAssignment(slot, room);
+            List<String> result = new ArrayList<>(checkSoft(target, slot, room));
+            for (Session other : timetable.getSessions()) {
+                if (other == target || !other.isAssigned()) continue;
+                for (String warning : checkSoft(other, other.getAssignedSlot(), other.getAssignedRoom())) {
+                    String message = other.getId() + " | " + warning;
+                    if (!previous.contains(message)) result.add(message);
+                }
+            }
+            return result;
+        } finally {
+            target.setAssignment(oldSlot, oldRoom);
+        }
+    }
+
+    public List<String> checkSoft(Session session, TimeSlot slot, Room room) {
+        List<String> warnings = preferenceWarnings(session, slot, room);
+        int previousEnd = -1;
+        for (Session other : timetable.getSessions()) {
+            if (other == session || !other.isAssigned() || other.getCourse().getYear() != session.getCourse().getYear()) {
+                continue;
+            }
+            TimeSlot earlier = other.getAssignedSlot();
+            int end = earlier.getStartHour() + earlier.getDuration();
+            if (earlier.getDay() == slot.getDay() && end <= slot.getStartHour()) {
+                previousEnd = Math.max(previousEnd, end);
+            }
+        }
         if (previousEnd >= 0 && previousEnd < slot.getStartHour()) {
-            int gap = slot.getStartHour() - previousEnd;
-            warnings.add("SC-03 year-group gap before this block: " + gap + " h");
+            warnings.add("SC-03 year-group gap before this block: " + (slot.getStartHour() - previousEnd) + " h");
         }
         return warnings;
     }
