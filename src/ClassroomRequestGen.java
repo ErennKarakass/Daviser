@@ -21,7 +21,7 @@ public class ClassroomRequestGen {
         sb.append("To: Student Affairs / Classroom Allocation Office\n");
         sb.append("From: Software Engineering Department (Team 19 Timetable System)\n\n");
         sb.append("Dear Office Staff,\n\n");
-        sb.append("Due to room capacity or type constraints, the following session could not be ")
+        sb.append("The following session needs an additional room because it could not be ")
                 .append("scheduled in the available departmental rooms:\n\n");
         sb.append("- Session ID       : ").append(session.getId()).append("\n");
         sb.append("- Course           : ").append(course.getCode()).append(" - ").append(course.getTitle()).append("\n");

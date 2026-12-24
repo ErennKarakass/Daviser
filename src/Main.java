@@ -1,4 +1,5 @@
 import java.io.UncheckedIOException;
+import java.nio.file.Path;
 import java.util.*;
 
 /** Runs the console menu for the timetable application. */
@@ -145,7 +146,7 @@ public class Main {
             if (!target.isAssigned()) {
                 System.out.println(target.getId() + " is already unscheduled.");
             } else {
-                target.clearAssignment();
+                scheduler.remove(target);
                 System.out.println(target.getId() + " removed from the timetable.");
             }
             return;
@@ -189,44 +190,57 @@ public class Main {
             return;
         }
 
-        timetable.assign(target, newSlot, newRoom, checker);
-        System.out.printf("Updated: %s -> %s | %s%n", target.getId(), newSlot, newRoom.getId());
-
-        List<String> softWarnings = checker.checkSoft(target, newSlot, newRoom);
+        List<String> softWarnings = checker.previewMove(target, newSlot, newRoom);
         if (!softWarnings.isEmpty()) {
-            System.out.println("Soft constraint warnings:");
-            for (String w : softWarnings) {
-                System.out.println("  - " + w);
+            softWarnings.forEach(w -> System.out.println("Preference warning: " + w));
+            System.out.print("Accept this move? (y/n): ");
+            if (!input.hasNextLine() || !input.nextLine().strip().equalsIgnoreCase("y")) {
+                System.out.println("Move cancelled.");
+                return;
             }
         }
+        scheduler.move(target, newSlot, newRoom);
+        System.out.printf("Updated: %s -> %s | %s%n", target.getId(), newSlot, newRoom.getId());
     }
 
     private void generateRoomRequestEmails() {
-        List<Session> noRoomSessions = scheduler.getFailures().entrySet().stream()
-                .filter(e -> e.getValue().startsWith("NO ROOM:"))
-                .map(Map.Entry::getKey)
-                .toList();
-
-        if (noRoomSessions.isEmpty()) {
-            System.out.println("No sessions failed due to NO ROOM. No request email needed.");
+        List<Session> shortages = scheduler.getFailures().entrySet().stream()
+                .filter(entry -> entry.getValue().startsWith("NO ROOM:"))
+                .map(Map.Entry::getKey).toList();
+        if (shortages.isEmpty()) {
+            System.out.println("No current room shortage.");
             return;
         }
-
-        int count = 0;
-        for (Session session : noRoomSessions) {
-            TimeSlot suggested = findFirstAvailableTime(session);
-            String draft = requestGen.generateDraft(session, suggested);
-            String path = "output/request_" + session.getId() + ".txt";
-            try {
-                requestGen.saveToFile(draft, path);
-                System.out.println("\n--- Draft saved to " + path + " ---");
-                System.out.println(draft);
-                count++;
-            } catch (IllegalStateException ex) {
-                System.out.println(ex.getMessage());
-            }
+        System.out.println("Sessions needing a room:");
+        for (Session session : shortages) System.out.println("  " + session.getId());
+        System.out.print("Session ID for the draft (Enter = first): ");
+        if (!input.hasNextLine()) return;
+        String id = input.nextLine().strip();
+        Session selected = id.isEmpty() ? shortages.get(0) : shortages.stream()
+                .filter(s -> s.getId().equalsIgnoreCase(id)).findFirst().orElse(null);
+        if (selected == null) {
+            System.out.println("Choose a session from the room-shortage list.");
+            return;
         }
-        System.out.println("Total classroom request drafts generated: " + count);
+        String draft = requestGen.generateDraft(selected, findFirstAvailableTime(selected));
+        System.out.println(draft);
+        String defaultName = "request_" + selected.getId().replaceAll("[^A-Za-z0-9_-]", "_") + ".txt";
+        System.out.print("Save under output/ (Enter = " + defaultName + ", 0 = cancel): ");
+        if (!input.hasNextLine()) return;
+        String name = input.nextLine().strip();
+        if (name.equals("0")) return;
+        if (name.isEmpty()) name = defaultName;
+        if (!name.matches("[A-Za-z0-9_-][A-Za-z0-9._-]*[.]txt")) {
+            System.out.println("Enter a .txt filename using letters, digits, hyphens or underscores.");
+            return;
+        }
+        String path = Path.of("output", name).toString();
+        try {
+            requestGen.saveToFile(draft, path);
+            System.out.println("Draft saved to " + path);
+        } catch (IllegalStateException ex) {
+            System.out.println(ex.getMessage());
+        }
     }
 
     private TimeSlot findFirstAvailableTime(Session session) {
@@ -245,7 +259,7 @@ public class Main {
 
     private void saveReports() {
         try {
-            reports.saveAll(dataset.timetable(), scheduler, "output");
+            reports.saveAll(dataset.timetable(), scheduler, "output", dataset.inputWarnings());
         } catch (IllegalStateException ex) {
             System.out.println(ex.getMessage());
         }
