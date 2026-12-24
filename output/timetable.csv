@@ -1,3 +1,8 @@
 SessionID,CourseTitle,Year,InstructorID,InstructorName,TimeSlot,RoomID
-SENG201-L,"Object-Oriented Programming",2,I02,"Dr. Demir","Monday 12:00-14:00",B202
-SENG201-T,"Object-Oriented Programming",2,I02,"Dr. Demir","Tuesday 09:00-12:00",A101
+"SENG101-T","Introduction to Software Engineering","1","I01","Dr. Kaya","Monday 09:00-12:00","A101"
+"SENG401-T","Software Project Management","4","I05","Dr. Aksoy","Monday 09:00-11:00","A102"
+"SENG203-T","Data Structures","2","I01","Dr. Kaya","Monday 12:00-15:00","A102"
+"SENG203-L","Data Structures","2","I01","Dr. Kaya","Monday 15:00-17:00","B202"
+"SENG201-T","Object-Oriented Programming","2","I02","Dr. Demir","Tuesday 09:00-12:00","A101"
+"SENG401-L","Software Project Management","4","I05","Dr. Aksoy","Tuesday 09:00-11:00","B202"
+"SENG301-T","Software Architecture","3","I03","Dr. Yildiz","Wednesday 13:00-16:00","A101"

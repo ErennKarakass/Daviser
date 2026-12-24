@@ -1,0 +1,21 @@
+Subject: Additional Laboratory Request for SENG101-L
+To: Student Affairs / Classroom Allocation Office
+From: Software Engineering Department (Team 19 Timetable System)
+
+Dear Office Staff,
+
+The following session needs an additional room because it could not be scheduled in the available departmental rooms:
+
+- Session ID       : SENG101-L
+- Course           : SENG101 - Introduction to Software Engineering
+- Year Group       : Year 1
+- Instructor       : Dr. Kaya (I01)
+- Required Room    : Laboratory
+- Minimum Capacity : 70 students
+- Duration         : 2 consecutive hour(s)
+- Suggested Slot   : Tuesday 09:00-11:00
+
+We kindly request the allocation of a suitable room meeting the requirements above.
+
+Best regards,
+Department Course Timetable Management System

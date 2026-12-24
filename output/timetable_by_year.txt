@@ -1,61 +1,63 @@
 Weekly timetable - Year 1
-Time        | Monday    | Tuesday   | Wednesday | Thursday  | Friday   
-09:00-10:00 | -         | -         | -         | -         | -        
-10:00-11:00 | -         | -         | -         | -         | -        
-11:00-12:00 | -         | -         | -         | -         | -        
-12:00-13:00 | -         | -         | -         | -         | -        
-13:00-14:00 | -         | -         | -         | -         | -        
-14:00-15:00 | -         | -         | -         | -         | -        
-15:00-16:00 | -         | -         | -         | -         | -        
-16:00-17:00 | -         | -         | -         | -         | -        
+Time        | Monday         | Tuesday        | Wednesday      | Thursday       | Friday        
+09:00-10:00 | SENG101-T A101 | -              | -              | -              | -             
+10:00-11:00 | SENG101-T A101 | -              | -              | -              | -             
+11:00-12:00 | SENG101-T A101 | -              | -              | -              | -             
+12:00-13:00 | -              | -              | -              | -              | -             
+13:00-14:00 | -              | -              | -              | -              | -             
+14:00-15:00 | -              | -              | -              | -              | -             
+15:00-16:00 | -              | -              | -              | -              | -             
+16:00-17:00 | -              | -              | -              | -              | -             
 Session details
-No scheduled sessions.
+SENG101-T | Introduction to Software Engineering | Year 1 | Dr. Kaya (I01) | Monday 09:00-12:00 | A101
 Unscheduled for Year 1 (see option 5)
-None.
+SENG101-L (2 h)
 
 Weekly timetable - Year 2
 Time        | Monday         | Tuesday        | Wednesday      | Thursday       | Friday        
 09:00-10:00 | -              | SENG201-T A101 | -              | -              | -             
 10:00-11:00 | -              | SENG201-T A101 | -              | -              | -             
 11:00-12:00 | -              | SENG201-T A101 | -              | -              | -             
-12:00-13:00 | SENG201-L B202 | -              | -              | -              | -             
-13:00-14:00 | SENG201-L B202 | -              | -              | -              | -             
+12:00-13:00 | SENG203-T A102 | -              | -              | -              | -             
+13:00-14:00 | SENG203-T A102 | -              | -              | -              | -             
+14:00-15:00 | SENG203-T A102 | -              | -              | -              | -             
+15:00-16:00 | SENG203-L B202 | -              | -              | -              | -             
+16:00-17:00 | SENG203-L B202 | -              | -              | -              | -             
+Session details
+SENG203-T | Data Structures | Year 2 | Dr. Kaya (I01) | Monday 12:00-15:00 | A102
+SENG203-L | Data Structures | Year 2 | Dr. Kaya (I01) | Monday 15:00-17:00 | B202
+SENG201-T | Object-Oriented Programming | Year 2 | Dr. Demir (I02) | Tuesday 09:00-12:00 | A101
+Unscheduled for Year 2 (see option 5)
+SENG201-L (2 h)
+
+Weekly timetable - Year 3
+Time        | Monday         | Tuesday        | Wednesday      | Thursday       | Friday        
+09:00-10:00 | -              | -              | -              | -              | -             
+10:00-11:00 | -              | -              | -              | -              | -             
+11:00-12:00 | -              | -              | -              | -              | -             
+12:00-13:00 | -              | -              | -              | -              | -             
+13:00-14:00 | -              | -              | SENG301-T A101 | -              | -             
+14:00-15:00 | -              | -              | SENG301-T A101 | -              | -             
+15:00-16:00 | -              | -              | SENG301-T A101 | -              | -             
+16:00-17:00 | -              | -              | -              | -              | -             
+Session details
+SENG301-T | Software Architecture | Year 3 | Dr. Yildiz (I03) | Wednesday 13:00-16:00 | A101
+Unscheduled for Year 3 (see option 5)
+SENG305-T (3 h)
+
+Weekly timetable - Year 4
+Time        | Monday         | Tuesday        | Wednesday      | Thursday       | Friday        
+09:00-10:00 | SENG401-T A102 | SENG401-L B202 | -              | -              | -             
+10:00-11:00 | SENG401-T A102 | SENG401-L B202 | -              | -              | -             
+11:00-12:00 | -              | -              | -              | -              | -             
+12:00-13:00 | -              | -              | -              | -              | -             
+13:00-14:00 | -              | -              | -              | -              | -             
 14:00-15:00 | -              | -              | -              | -              | -             
 15:00-16:00 | -              | -              | -              | -              | -             
 16:00-17:00 | -              | -              | -              | -              | -             
 Session details
-SENG201-L | Object-Oriented Programming | Year 2 | Dr. Demir (I02) | Monday 12:00-14:00 | B202
-SENG201-T | Object-Oriented Programming | Year 2 | Dr. Demir (I02) | Tuesday 09:00-12:00 | A101
-Unscheduled for Year 2 (see option 5)
-None.
-
-Weekly timetable - Year 3
-Time        | Monday    | Tuesday   | Wednesday | Thursday  | Friday   
-09:00-10:00 | -         | -         | -         | -         | -        
-10:00-11:00 | -         | -         | -         | -         | -        
-11:00-12:00 | -         | -         | -         | -         | -        
-12:00-13:00 | -         | -         | -         | -         | -        
-13:00-14:00 | -         | -         | -         | -         | -        
-14:00-15:00 | -         | -         | -         | -         | -        
-15:00-16:00 | -         | -         | -         | -         | -        
-16:00-17:00 | -         | -         | -         | -         | -        
-Session details
-No scheduled sessions.
-Unscheduled for Year 3 (see option 5)
-None.
-
-Weekly timetable - Year 4
-Time        | Monday    | Tuesday   | Wednesday | Thursday  | Friday   
-09:00-10:00 | -         | -         | -         | -         | -        
-10:00-11:00 | -         | -         | -         | -         | -        
-11:00-12:00 | -         | -         | -         | -         | -        
-12:00-13:00 | -         | -         | -         | -         | -        
-13:00-14:00 | -         | -         | -         | -         | -        
-14:00-15:00 | -         | -         | -         | -         | -        
-15:00-16:00 | -         | -         | -         | -         | -        
-16:00-17:00 | -         | -         | -         | -         | -        
-Session details
-No scheduled sessions.
+SENG401-T | Software Project Management | Year 4 | Dr. Aksoy (I05) | Monday 09:00-11:00 | A102
+SENG401-L | Software Project Management | Year 4 | Dr. Aksoy (I05) | Tuesday 09:00-11:00 | B202
 Unscheduled for Year 4 (see option 5)
 None.
 

@@ -1,3 +1,8 @@
-Scheduled sessions (2)
-SENG201-L | Object-Oriented Programming | Year 2 | Dr. Demir (I02) | Monday 12:00-14:00 | B202
+Scheduled sessions (7)
+SENG101-T | Introduction to Software Engineering | Year 1 | Dr. Kaya (I01) | Monday 09:00-12:00 | A101
+SENG401-T | Software Project Management | Year 4 | Dr. Aksoy (I05) | Monday 09:00-11:00 | A102
+SENG203-T | Data Structures | Year 2 | Dr. Kaya (I01) | Monday 12:00-15:00 | A102
+SENG203-L | Data Structures | Year 2 | Dr. Kaya (I01) | Monday 15:00-17:00 | B202
 SENG201-T | Object-Oriented Programming | Year 2 | Dr. Demir (I02) | Tuesday 09:00-12:00 | A101
+SENG401-L | Software Project Management | Year 4 | Dr. Aksoy (I05) | Tuesday 09:00-11:00 | B202
+SENG301-T | Software Architecture | Year 3 | Dr. Yildiz (I03) | Wednesday 13:00-16:00 | A101

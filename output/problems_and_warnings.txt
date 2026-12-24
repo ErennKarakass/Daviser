@@ -1,5 +1,6 @@
-Unscheduled sessions (0)
+Unscheduled sessions (3)
+SENG101-L | Year 1 | 2 h | 70 students | NO ROOM: Laboratory with at least 70 seats (HC-05 largest permitted Laboratory has 50 seats)
+SENG201-L | Year 2 | 2 h | 55 students | NO ROOM: Laboratory with at least 55 seats (HC-05 largest permitted Laboratory has 50 seats)
+SENG305-T | Year 3 | 3 h | 40 students | CONSTRAINT: HC-07 instructor I04 is unavailable
+Scheduling warnings (0)
 None.
-Scheduling warnings (2)
-SENG201-L | SC-02 outside the preferred hours of Dr. Demir
-SENG201-L | SC-01 lab precedes the end of its theory session
