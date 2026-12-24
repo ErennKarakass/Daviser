@@ -1,1 +1,271 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="970" viewBox="0 0 1000 970"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#284458"/></marker></defs><rect width="1000" height="970" fill="white"/><ellipse cx="350" cy="40" rx="55.0" ry="20.0" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="45.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Start</text><polygon points="185.0,85.0 535.0,85.0 515.0,135.0 165.0,135.0" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="115.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Load / validate data; build blocks</text><rect x="185.0" y="165.0" width="330" height="50" rx="2" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="185.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Fixed-time blocks first;</text><text x="350" y="204.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">then sorted flexible blocks</text><polygon points="350,250.0 470.0,280 350,310.0 230.0,280" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="285.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Next block?</text><rect x="160.0" y="335.0" width="380" height="50" rx="2" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="355.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Select block; create allowed intervals</text><text x="350" y="374.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Fixed block: required time only</text><polygon points="350,420.0 470.0,450 350,480.0 230.0,450" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="455.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Next interval?</text><rect x="165.0" y="512.5" width="370" height="55" rx="2" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="535.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Take interval; filter allowed rooms</text><text x="350" y="554.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Type, capacity, mandatory room</text><polygon points="350,600.0 470.0,630 350,660.0 230.0,630" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="635.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Next room?</text><rect x="165.0" y="692.5" width="370" height="55" rx="2" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="715.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Take room; check hard constraints</text><text x="350" y="734.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">and mandatory requests</text><polygon points="350,780.0 470.0,810 350,840.0 230.0,810" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="815.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Hard rules pass?</text><rect x="185.0" y="875.0" width="330" height="50" rx="2" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="350" y="905.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Assign; log soft warnings</text><polygon points="630.0,250.0 940.0,250.0 920.0,310.0 610.0,310.0" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="775" y="275.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Display schedules,</text><text x="775" y="294.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">failures and warnings</text><ellipse cx="775" cy="370" rx="55.0" ry="20.0" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="775" y="375.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15">End</text><rect x="610.0" y="417.5" width="330" height="65" rx="2" fill="#edf3f8" stroke="#284458" stroke-width="1.5"/><text x="775" y="445.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">Record unassigned block and</text><text x="775" y="464.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15">NO ROOM / CONSTRAINT reason</text><polyline points="350,60 350,85" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><polyline points="350,135 350,165" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><polyline points="350,215 350,250" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><polyline points="350,310 350,335" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><text x="360" y="328" font-family="DejaVu Sans" font-size="14" fill="#173a59">Yes</text><polyline points="470,280 610,280" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><text x="530" y="270" font-family="DejaVu Sans" font-size="14" fill="#173a59">No</text><polyline points="775,310 775,350" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><polyline points="350,385 350,420" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><polyline points="350,480 350,512.5" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><text x="360" y="503" font-family="DejaVu Sans" font-size="14" fill="#173a59">Yes</text><polyline points="470,450 610,450" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><text x="530" y="440" font-family="DejaVu Sans" font-size="14" fill="#173a59">No</text><polyline points="350,567.5 350,600" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><polyline points="350,660 350,692.5" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><text x="360" y="683" font-family="DejaVu Sans" font-size="14" fill="#173a59">Yes</text><polyline points="230,630 90,630 90,450 230,450" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><text x="105" y="620" font-family="DejaVu Sans" font-size="14" fill="#173a59">No</text><polyline points="350,747.5 350,780" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><polyline points="350,840 350,875" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><text x="360" y="861" font-family="DejaVu Sans" font-size="14" fill="#173a59">Yes</text><polyline points="230,810 145,810 145,630 230,630" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><text x="160" y="800" font-family="DejaVu Sans" font-size="14" fill="#173a59">No</text><polyline points="350,925 350,950 30,950 30,280 230,280" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/><polyline points="940,450 975,450 975,230 350,230 350,250" fill="none" stroke="#284458" stroke-width="1.7" marker-end="url(#a)"/></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.42.4 (0)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="1014pt" height="841pt"
+ viewBox="0.00 0.00 1014.00 841.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 837)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-837 1010,-837 1010,4 -4,4"/>
+<!-- start -->
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="none" stroke="black" cx="699.5" cy="-815" rx="99.64" ry="18"/>
+<text text-anchor="middle" x="699.5" y="-812.2" font-family="DejaVu Sans" font-size="11.00">Start automatic generation</text>
+</g>
+<!-- clear -->
+<g id="node2" class="node">
+<title>clear</title>
+<path fill="none" stroke="black" d="M826.5,-766C826.5,-766 572.5,-766 572.5,-766 566.5,-766 560.5,-760 560.5,-754 560.5,-754 560.5,-742 560.5,-742 560.5,-736 566.5,-730 572.5,-730 572.5,-730 826.5,-730 826.5,-730 832.5,-730 838.5,-736 838.5,-742 838.5,-742 838.5,-754 838.5,-754 838.5,-760 832.5,-766 826.5,-766"/>
+<text text-anchor="middle" x="699.5" y="-745.2" font-family="DejaVu Sans" font-size="11.00">Clear assignments and manual removal history</text>
+</g>
+<!-- start&#45;&gt;clear -->
+<g id="edge1" class="edge">
+<title>start&#45;&gt;clear</title>
+<path fill="none" stroke="black" d="M699.5,-796.92C699.5,-790.7 699.5,-783.5 699.5,-776.6"/>
+<polygon fill="black" stroke="black" points="703,-776.19 699.5,-766.19 696,-776.19 703,-776.19"/>
+</g>
+<!-- order -->
+<g id="node3" class="node">
+<title>order</title>
+<path fill="none" stroke="black" d="M854.5,-699C854.5,-699 544.5,-699 544.5,-699 538.5,-699 532.5,-693 532.5,-687 532.5,-687 532.5,-675 532.5,-675 532.5,-669 538.5,-663 544.5,-663 544.5,-663 854.5,-663 854.5,-663 860.5,-663 866.5,-669 866.5,-675 866.5,-675 866.5,-687 866.5,-687 866.5,-693 860.5,-699 854.5,-699"/>
+<text text-anchor="middle" x="699.5" y="-684.2" font-family="DejaVu Sans" font-size="11.00">Order sessions: fixed times first; then theory before labs,</text>
+<text text-anchor="middle" x="699.5" y="-672.2" font-family="DejaVu Sans" font-size="11.00">year, descending duration and enrollment, ID</text>
+</g>
+<!-- clear&#45;&gt;order -->
+<g id="edge2" class="edge">
+<title>clear&#45;&gt;order</title>
+<path fill="none" stroke="black" d="M699.5,-729.92C699.5,-723.7 699.5,-716.5 699.5,-709.6"/>
+<polygon fill="black" stroke="black" points="703,-709.19 699.5,-699.19 696,-709.19 703,-709.19"/>
+</g>
+<!-- next -->
+<g id="node4" class="node">
+<title>next</title>
+<path fill="none" stroke="black" d="M687.76,-629.54C687.76,-629.54 625.46,-616.46 625.46,-616.46 619.59,-615.23 619.59,-612.77 625.46,-611.54 625.46,-611.54 687.76,-598.46 687.76,-598.46 693.63,-597.23 705.37,-597.23 711.24,-598.46 711.24,-598.46 773.54,-611.54 773.54,-611.54 779.41,-612.77 779.41,-615.23 773.54,-616.46 773.54,-616.46 711.24,-629.54 711.24,-629.54 705.37,-630.77 693.63,-630.77 687.76,-629.54"/>
+<text text-anchor="middle" x="699.5" y="-611.2" font-family="DejaVu Sans" font-size="11.00">More sessions?</text>
+</g>
+<!-- order&#45;&gt;next -->
+<g id="edge3" class="edge">
+<title>order&#45;&gt;next</title>
+<path fill="none" stroke="black" d="M699.5,-662.92C699.5,-656.7 699.5,-649.5 699.5,-642.6"/>
+<polygon fill="black" stroke="black" points="703,-642.19 699.5,-632.19 696,-642.19 703,-642.19"/>
+</g>
+<!-- init -->
+<g id="node5" class="node">
+<title>init</title>
+<path fill="none" stroke="black" d="M644.5,-555C644.5,-555 420.5,-555 420.5,-555 414.5,-555 408.5,-549 408.5,-543 408.5,-543 408.5,-531 408.5,-531 408.5,-525 414.5,-519 420.5,-519 420.5,-519 644.5,-519 644.5,-519 650.5,-519 656.5,-525 656.5,-531 656.5,-531 656.5,-543 656.5,-543 656.5,-549 650.5,-555 644.5,-555"/>
+<text text-anchor="middle" x="532.5" y="-540.2" font-family="DejaVu Sans" font-size="11.00">Read mandatory time and room requests;</text>
+<text text-anchor="middle" x="532.5" y="-528.2" font-family="DejaVu Sans" font-size="11.00">initialize best candidate</text>
+</g>
+<!-- next&#45;&gt;init -->
+<g id="edge4" class="edge">
+<title>next&#45;&gt;init</title>
+<path fill="none" stroke="black" d="M673.41,-601.28C648.38,-590.04 610.03,-572.82 579.65,-559.17"/>
+<polygon fill="black" stroke="black" points="581.06,-555.97 570.5,-555.07 578.19,-562.36 581.06,-555.97"/>
+<text text-anchor="middle" x="634.5" y="-573" font-family="DejaVu Sans" font-size="10.00">Yes</text>
+</g>
+<!-- refresh -->
+<g id="node16" class="node">
+<title>refresh</title>
+<path fill="none" stroke="black" d="M994,-555C994,-555 779,-555 779,-555 773,-555 767,-549 767,-543 767,-543 767,-531 767,-531 767,-525 773,-519 779,-519 779,-519 994,-519 994,-519 1000,-519 1006,-525 1006,-531 1006,-531 1006,-543 1006,-543 1006,-549 1000,-555 994,-555"/>
+<text text-anchor="middle" x="886.5" y="-540.2" font-family="DejaVu Sans" font-size="11.00">Refresh reports: soft warnings and</text>
+<text text-anchor="middle" x="886.5" y="-528.2" font-family="DejaVu Sans" font-size="11.00">current reasons for unassigned sessions</text>
+</g>
+<!-- next&#45;&gt;refresh -->
+<g id="edge5" class="edge">
+<title>next&#45;&gt;refresh</title>
+<path fill="none" stroke="black" d="M727.5,-601.77C755.71,-590.45 799.93,-572.72 834.58,-558.82"/>
+<polygon fill="black" stroke="black" points="836.1,-561.98 844.08,-555.01 833.49,-555.49 836.1,-561.98"/>
+<text text-anchor="middle" x="811.5" y="-573" font-family="DejaVu Sans" font-size="10.00">No</text>
+</g>
+<!-- conflict -->
+<g id="node6" class="node">
+<title>conflict</title>
+<path fill="none" stroke="black" d="M429.57,-486.71C429.57,-486.71 286.57,-471.29 286.57,-471.29 280.6,-470.64 280.6,-469.36 286.57,-468.71 286.57,-468.71 429.57,-453.29 429.57,-453.29 435.53,-452.64 447.47,-452.64 453.43,-453.29 453.43,-453.29 596.43,-468.71 596.43,-468.71 602.4,-469.36 602.4,-470.64 596.43,-471.29 596.43,-471.29 453.43,-486.71 453.43,-486.71 447.47,-487.36 435.53,-487.36 429.57,-486.71"/>
+<text text-anchor="middle" x="441.5" y="-467.2" font-family="DejaVu Sans" font-size="11.00">Conflicting mandatory requests?</text>
+</g>
+<!-- init&#45;&gt;conflict -->
+<g id="edge6" class="edge">
+<title>init&#45;&gt;conflict</title>
+<path fill="none" stroke="black" d="M508.59,-518.92C496.95,-510.61 482.86,-500.54 470.6,-491.79"/>
+<polygon fill="black" stroke="black" points="472.63,-488.94 462.46,-485.97 468.57,-494.63 472.63,-488.94"/>
+</g>
+<!-- slots -->
+<g id="node7" class="node">
+<title>slots</title>
+<path fill="none" stroke="black" d="M550,-411C550,-411 333,-411 333,-411 327,-411 321,-405 321,-399 321,-399 321,-387 321,-387 321,-381 327,-375 333,-375 333,-375 550,-375 550,-375 556,-375 562,-381 562,-387 562,-387 562,-399 562,-399 562,-405 556,-411 550,-411"/>
+<text text-anchor="middle" x="441.5" y="-390.2" font-family="DejaVu Sans" font-size="11.00">Build candidate slots and suitable rooms</text>
+</g>
+<!-- conflict&#45;&gt;slots -->
+<g id="edge8" class="edge">
+<title>conflict&#45;&gt;slots</title>
+<path fill="none" stroke="black" d="M441.5,-451.98C441.5,-442.94 441.5,-431.6 441.5,-421.35"/>
+<polygon fill="black" stroke="black" points="445,-421.21 441.5,-411.21 438,-421.21 445,-421.21"/>
+<text text-anchor="middle" x="448.5" y="-429" font-family="DejaVu Sans" font-size="10.00">No</text>
+</g>
+<!-- fail -->
+<g id="node15" class="node">
+<title>fail</title>
+<path fill="none" stroke="black" d="M149,-190C149,-190 12,-190 12,-190 6,-190 0,-184 0,-178 0,-178 0,-166 0,-166 0,-160 6,-154 12,-154 12,-154 149,-154 149,-154 155,-154 161,-160 161,-166 161,-166 161,-178 161,-178 161,-184 155,-190 149,-190"/>
+<text text-anchor="middle" x="80.5" y="-169.2" font-family="DejaVu Sans" font-size="11.00">Leave session unassigned</text>
+</g>
+<!-- conflict&#45;&gt;fail -->
+<g id="edge7" class="edge">
+<title>conflict&#45;&gt;fail</title>
+<path fill="none" stroke="black" d="M311.43,-466.03C207.98,-460 80.5,-442.69 80.5,-394 80.5,-394 80.5,-394 80.5,-248 80.5,-232.23 80.5,-214.59 80.5,-200.38"/>
+<polygon fill="black" stroke="black" points="84,-200.28 80.5,-190.28 77,-200.28 84,-200.28"/>
+<text text-anchor="middle" x="88.5" y="-323.5" font-family="DejaVu Sans" font-size="10.00">Yes</text>
+</g>
+<!-- slot -->
+<g id="node8" class="node">
+<title>slot</title>
+<path fill="none" stroke="black" d="M429.76,-341.54C429.76,-341.54 367.46,-328.46 367.46,-328.46 361.59,-327.23 361.59,-324.77 367.46,-323.54 367.46,-323.54 429.76,-310.46 429.76,-310.46 435.63,-309.23 447.37,-309.23 453.24,-310.46 453.24,-310.46 515.54,-323.54 515.54,-323.54 521.41,-324.77 521.41,-327.23 515.54,-328.46 515.54,-328.46 453.24,-341.54 453.24,-341.54 447.37,-342.77 435.63,-342.77 429.76,-341.54"/>
+<text text-anchor="middle" x="441.5" y="-323.2" font-family="DejaVu Sans" font-size="11.00">Next time slot?</text>
+</g>
+<!-- slots&#45;&gt;slot -->
+<g id="edge9" class="edge">
+<title>slots&#45;&gt;slot</title>
+<path fill="none" stroke="black" d="M441.5,-374.92C441.5,-368.7 441.5,-361.5 441.5,-354.6"/>
+<polygon fill="black" stroke="black" points="445,-354.19 441.5,-344.19 438,-354.19 445,-354.19"/>
+</g>
+<!-- time -->
+<g id="node9" class="node">
+<title>time</title>
+<path fill="none" stroke="black" d="M228.63,-265.25C228.63,-265.25 129.95,-250.75 129.95,-250.75 124.02,-249.87 124.02,-248.13 129.95,-247.25 129.95,-247.25 228.63,-232.75 228.63,-232.75 234.56,-231.87 246.44,-231.87 252.37,-232.75 252.37,-232.75 351.05,-247.25 351.05,-247.25 356.98,-248.13 356.98,-249.87 351.05,-250.75 351.05,-250.75 252.37,-265.25 252.37,-265.25 246.44,-266.13 234.56,-266.13 228.63,-265.25"/>
+<text text-anchor="middle" x="240.5" y="-246.2" font-family="DejaVu Sans" font-size="11.00">Time constraints pass?</text>
+</g>
+<!-- slot&#45;&gt;time -->
+<g id="edge10" class="edge">
+<title>slot&#45;&gt;time</title>
+<path fill="none" stroke="black" d="M410.66,-314.45C392.99,-308.33 370.44,-300.4 350.5,-293 327.43,-284.44 301.82,-274.46 281.12,-266.26"/>
+<polygon fill="black" stroke="black" points="282.27,-262.96 271.68,-262.52 279.69,-269.46 282.27,-262.96"/>
+<text text-anchor="middle" x="358.5" y="-285" font-family="DejaVu Sans" font-size="10.00">Yes</text>
+</g>
+<!-- best -->
+<g id="node13" class="node">
+<title>best</title>
+<path fill="none" stroke="black" d="M495.63,-265.21C495.63,-265.21 400.25,-250.79 400.25,-250.79 394.32,-249.9 394.32,-248.1 400.25,-247.21 400.25,-247.21 495.63,-232.79 495.63,-232.79 501.57,-231.9 513.43,-231.9 519.37,-232.79 519.37,-232.79 614.75,-247.21 614.75,-247.21 620.68,-248.1 620.68,-249.9 614.75,-250.79 614.75,-250.79 519.37,-265.21 519.37,-265.21 513.43,-266.1 501.57,-266.1 495.63,-265.21"/>
+<text text-anchor="middle" x="507.5" y="-246.2" font-family="DejaVu Sans" font-size="11.00">Best candidate found?</text>
+</g>
+<!-- slot&#45;&gt;best -->
+<g id="edge11" class="edge">
+<title>slot&#45;&gt;best</title>
+<path fill="none" stroke="black" d="M454.23,-310.54C463.63,-299.85 476.62,-285.1 487.41,-272.82"/>
+<polygon fill="black" stroke="black" points="490.16,-275.01 494.13,-265.19 484.9,-270.38 490.16,-275.01"/>
+<text text-anchor="middle" x="485.5" y="-285" font-family="DejaVu Sans" font-size="10.00">No</text>
+</g>
+<!-- time&#45;&gt;slot -->
+<g id="edge12" class="edge">
+<title>time&#45;&gt;slot</title>
+<path fill="none" stroke="black" d="M292.34,-259.41C316.06,-264.61 344.23,-272.06 368.5,-282 384.32,-288.48 400.81,-297.93 414.11,-306.33"/>
+<polygon fill="black" stroke="black" points="412.47,-309.43 422.76,-311.92 416.27,-303.55 412.47,-309.43"/>
+<text text-anchor="middle" x="396.5" y="-285" font-family="DejaVu Sans" font-size="10.00">No</text>
+</g>
+<!-- room -->
+<g id="node10" class="node">
+<title>room</title>
+<path fill="none" stroke="black" d="M326.66,-188.04C326.66,-188.04 241.63,-173.96 241.63,-173.96 235.71,-172.98 235.71,-171.02 241.63,-170.04 241.63,-170.04 326.66,-155.96 326.66,-155.96 332.58,-154.98 344.42,-154.98 350.34,-155.96 350.34,-155.96 435.37,-170.04 435.37,-170.04 441.29,-171.02 441.29,-172.98 435.37,-173.96 435.37,-173.96 350.34,-188.04 350.34,-188.04 344.42,-189.02 332.58,-189.02 326.66,-188.04"/>
+<text text-anchor="middle" x="338.5" y="-169.2" font-family="DejaVu Sans" font-size="11.00">Next suitable room?</text>
+</g>
+<!-- time&#45;&gt;room -->
+<g id="edge13" class="edge">
+<title>time&#45;&gt;room</title>
+<path fill="none" stroke="black" d="M259.4,-233.54C274.27,-222.16 295.18,-206.15 311.77,-193.46"/>
+<polygon fill="black" stroke="black" points="314.18,-196.02 319.99,-187.16 309.93,-190.46 314.18,-196.02"/>
+<text text-anchor="middle" x="303.5" y="-208" font-family="DejaVu Sans" font-size="10.00">Yes</text>
+</g>
+<!-- room&#45;&gt;slot -->
+<g id="edge15" class="edge">
+<title>room&#45;&gt;slot</title>
+<path fill="none" stroke="black" d="M401.22,-179.68C477.16,-187.88 596.13,-201.19 605.5,-205 623.12,-212.16 631.07,-213.95 639.5,-231 667.16,-286.97 578.03,-309.81 510.45,-318.99"/>
+<polygon fill="black" stroke="black" points="509.71,-315.56 500.23,-320.3 510.6,-322.5 509.71,-315.56"/>
+<text text-anchor="middle" x="652.5" y="-246.5" font-family="DejaVu Sans" font-size="10.00">No</text>
+</g>
+<!-- check -->
+<g id="node11" class="node">
+<title>check</title>
+<path fill="none" stroke="black" d="M282.62,-111.32C282.62,-111.32 179.46,-96.68 179.46,-96.68 173.52,-95.84 173.52,-94.16 179.46,-93.32 179.46,-93.32 282.62,-78.68 282.62,-78.68 288.56,-77.84 300.44,-77.84 306.38,-78.68 306.38,-78.68 409.54,-93.32 409.54,-93.32 415.48,-94.16 415.48,-95.84 409.54,-96.68 409.54,-96.68 306.38,-111.32 306.38,-111.32 300.44,-112.16 288.56,-112.16 282.62,-111.32"/>
+<text text-anchor="middle" x="294.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00">Room constraints pass?</text>
+</g>
+<!-- room&#45;&gt;check -->
+<g id="edge14" class="edge">
+<title>room&#45;&gt;check</title>
+<path fill="none" stroke="black" d="M329.38,-155.46C323.46,-145.37 315.62,-132.01 308.88,-120.51"/>
+<polygon fill="black" stroke="black" points="311.84,-118.63 303.76,-111.78 305.8,-122.17 311.84,-118.63"/>
+<text text-anchor="middle" x="327.5" y="-131" font-family="DejaVu Sans" font-size="10.00">Yes</text>
+</g>
+<!-- check&#45;&gt;room -->
+<g id="edge17" class="edge">
+<title>check&#45;&gt;room</title>
+<path fill="none" stroke="black" d="M291.06,-112.75C290.18,-121.07 290.43,-131.02 294.5,-139 296.9,-143.72 300.36,-147.91 304.3,-151.57"/>
+<polygon fill="black" stroke="black" points="302.32,-154.46 312.32,-157.96 306.68,-148.99 302.32,-154.46"/>
+<text text-anchor="middle" x="301.5" y="-131" font-family="DejaVu Sans" font-size="10.00">No</text>
+</g>
+<!-- score -->
+<g id="node12" class="node">
+<title>score</title>
+<path fill="none" stroke="black" d="M513.5,-36C513.5,-36 241.5,-36 241.5,-36 235.5,-36 229.5,-30 229.5,-24 229.5,-24 229.5,-12 229.5,-12 229.5,-6 235.5,0 241.5,0 241.5,0 513.5,0 513.5,0 519.5,0 525.5,-6 525.5,-12 525.5,-12 525.5,-24 525.5,-24 525.5,-30 519.5,-36 513.5,-36"/>
+<text text-anchor="middle" x="377.5" y="-21.2" font-family="DejaVu Sans" font-size="11.00">Score preference misses and change in gap hours;</text>
+<text text-anchor="middle" x="377.5" y="-9.2" font-family="DejaVu Sans" font-size="11.00">retain candidate if better (lexicographic order)</text>
+</g>
+<!-- check&#45;&gt;score -->
+<g id="edge16" class="edge">
+<title>check&#45;&gt;score</title>
+<path fill="none" stroke="black" d="M310.9,-79.18C322.35,-68.83 337.89,-54.79 351.08,-42.88"/>
+<polygon fill="black" stroke="black" points="353.45,-45.45 358.52,-36.15 348.76,-40.26 353.45,-45.45"/>
+<text text-anchor="middle" x="349.5" y="-54" font-family="DejaVu Sans" font-size="10.00">Yes</text>
+</g>
+<!-- score&#45;&gt;room -->
+<g id="edge18" class="edge">
+<title>score&#45;&gt;room</title>
+<path fill="none" stroke="black" d="M401.05,-36.03C413.22,-46.34 426.89,-60.65 433.5,-77 439.49,-91.84 441.33,-99.05 433.5,-113 422.53,-132.55 401.99,-146.29 382.81,-155.48"/>
+<polygon fill="black" stroke="black" points="381.25,-152.34 373.55,-159.62 384.11,-158.73 381.25,-152.34"/>
+</g>
+<!-- assign -->
+<g id="node14" class="node">
+<title>assign</title>
+<path fill="none" stroke="black" d="M755,-190C755,-190 528,-190 528,-190 522,-190 516,-184 516,-178 516,-178 516,-166 516,-166 516,-160 522,-154 528,-154 528,-154 755,-154 755,-154 761,-154 767,-160 767,-166 767,-166 767,-178 767,-178 767,-184 761,-190 755,-190"/>
+<text text-anchor="middle" x="641.5" y="-169.2" font-family="DejaVu Sans" font-size="11.00">Assign best candidate with hard validation</text>
+</g>
+<!-- best&#45;&gt;assign -->
+<g id="edge19" class="edge">
+<title>best&#45;&gt;assign</title>
+<path fill="none" stroke="black" d="M531.46,-234.59C551,-223.66 579,-207.98 601.87,-195.18"/>
+<polygon fill="black" stroke="black" points="603.66,-198.19 610.68,-190.25 600.24,-192.08 603.66,-198.19"/>
+<text text-anchor="middle" x="591.5" y="-208" font-family="DejaVu Sans" font-size="10.00">Yes</text>
+</g>
+<!-- best&#45;&gt;fail -->
+<g id="edge20" class="edge">
+<title>best&#45;&gt;fail</title>
+<path fill="none" stroke="black" d="M465.08,-237.27C426.72,-227.84 368.59,-214.21 317.5,-205 290,-200.04 225.88,-191.45 171.27,-184.42"/>
+<polygon fill="black" stroke="black" points="171.55,-180.92 161.19,-183.12 170.66,-187.87 171.55,-180.92"/>
+<text text-anchor="middle" x="377.5" y="-208" font-family="DejaVu Sans" font-size="10.00">No</text>
+</g>
+<!-- assign&#45;&gt;next -->
+<g id="edge21" class="edge">
+<title>assign&#45;&gt;next</title>
+<path fill="none" stroke="black" d="M682.71,-190.07C705.19,-202.41 728.5,-221.58 728.5,-248 728.5,-538 728.5,-538 728.5,-538 728.5,-555.81 721.3,-574.49 714.07,-588.76"/>
+<polygon fill="black" stroke="black" points="710.83,-587.4 709.16,-597.86 716.99,-590.72 710.83,-587.4"/>
+</g>
+<!-- fail&#45;&gt;next -->
+<g id="edge22" class="edge">
+<title>fail&#45;&gt;next</title>
+<path fill="none" stroke="black" d="M54.15,-190.01C36.88,-203.42 17.5,-223.85 17.5,-248 17.5,-538 17.5,-538 17.5,-538 17.5,-597 426.01,-609.6 610.7,-612.28"/>
+<polygon fill="black" stroke="black" points="610.89,-615.78 620.93,-612.42 610.98,-608.78 610.89,-615.78"/>
+</g>
+<!-- end -->
+<g id="node17" class="node">
+<title>end</title>
+<ellipse fill="none" stroke="black" cx="886.5" cy="-470" rx="106.37" ry="18"/>
+<text text-anchor="middle" x="886.5" y="-467.2" font-family="DejaVu Sans" font-size="11.00">Return timetable and reports</text>
+</g>
+<!-- refresh&#45;&gt;end -->
+<g id="edge23" class="edge">
+<title>refresh&#45;&gt;end</title>
+<path fill="none" stroke="black" d="M886.5,-518.92C886.5,-512.7 886.5,-505.5 886.5,-498.6"/>
+<polygon fill="black" stroke="black" points="890,-498.19 886.5,-488.19 883,-498.19 890,-498.19"/>
+</g>
+</g>
+</svg>

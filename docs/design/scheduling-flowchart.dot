@@ -1,22 +1,21 @@
 digraph G {
-graph [rankdir=TB,bgcolor="white",nodesep=.3,ranksep=.28,splines=polyline]; node [shape=box,fontname="DejaVu Sans",fontsize=12,style=filled,fillcolor="#edf3f8"]; edge [fontname="DejaVu Sans",fontsize=10];
-start [shape=oval,label="Start"]; load [shape=parallelogram,label="Load / validate data; build blocks"];
-order [label="Fixed-time blocks first;
-then sorted flexible blocks"];
-more [shape=diamond,label="Next block?"]; select [label="Select block; create allowed intervals
-(fixed block: required time only)"];
-slot [shape=diamond,label="Next interval?"]; roominit [label="Take interval; filter allowed rooms
-(type, capacity, mandatory room)"];
-room [shape=diamond,label="Next room?"]; check [label="Take room; check hard constraints
-and mandatory requests"];
-valid [shape=diamond,label="Hard rules pass?"]; assign [label="Assign; log soft warnings"];
-fail [label="Record unassigned block
-and NO ROOM / CONSTRAINT reason"];
-report [shape=parallelogram,label="Display schedules, failures, warnings"];
-end [shape=oval,label="End"];
-start -> load -> order -> more; more -> select [label="Yes"]; more -> report [label="No"];
-select -> slot; slot -> roominit [label="Yes"]; slot -> fail [label="No"];
-roominit -> room; room -> check [label="Yes"]; room:w -> slot:w [label="No",constraint=false];
-check -> valid; valid -> assign [label="Yes"]; valid:w -> room:w [label="No",constraint=false];
-assign:e -> more:e [constraint=false]; fail:e -> more:e [constraint=false]; report -> end;
+graph [bgcolor=white, rankdir=TB, nodesep=.35, ranksep=.4]; node [shape=box, style=rounded, fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=10];
+start [shape=oval,label="Start automatic generation"];
+clear [label="Clear assignments and manual removal history"];
+order [label="Order sessions: fixed times first; then theory before labs,\nyear, descending duration and enrollment, ID"];
+next [shape=diamond,label="More sessions?"];
+init [label="Read mandatory time and room requests;\ninitialize best candidate"];
+conflict [shape=diamond,label="Conflicting mandatory requests?"];
+slots [label="Build candidate slots and suitable rooms"];
+slot [shape=diamond,label="Next time slot?"];
+time [shape=diamond,label="Time constraints pass?"];
+room [shape=diamond,label="Next suitable room?"];
+check [shape=diamond,label="Room constraints pass?"];
+score [label="Score preference misses and change in gap hours;\nretain candidate if better (lexicographic order)"];
+best [shape=diamond,label="Best candidate found?"];
+assign [label="Assign best candidate with hard validation"];
+fail [label="Leave session unassigned"];
+refresh [label="Refresh reports: soft warnings and\ncurrent reasons for unassigned sessions"];
+end [shape=oval,label="Return timetable and reports"];
+start->clear->order->next; next->init [label="Yes"]; next->refresh [label="No"]; init->conflict; conflict->fail [label="Yes"]; conflict->slots [label="No"]; slots->slot; slot->time [label="Yes"]; slot->best [label="No"]; time->slot [label="No"]; time->room [label="Yes"]; room->check [label="Yes"]; room->slot [label="No"]; check->score [label="Yes"]; check->room [label="No"]; score->room; best->assign [label="Yes"]; best->fail [label="No"]; assign->next; fail->next; refresh->end;
 }
