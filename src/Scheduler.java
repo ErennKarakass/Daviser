@@ -1,6 +1,6 @@
 import java.util.*;
 
-/** Assigns each session to the first time and room that meet every mandatory rule. */
+/** Ranks feasible placements by unmet preferences, then by additional gaps in the year timetable. */
 public class Scheduler {
     private final Timetable timetable;
     private final ConstraintChecker checker;
@@ -8,6 +8,16 @@ public class Scheduler {
     private final List<SpecialRequest> requests;
     private final Map<Session, String> failures = new LinkedHashMap<>();
     private final List<String> warnings = new ArrayList<>();
+
+    private final Set<Session> removedByCoordinator = new HashSet<>();
+
+    private record Candidate(TimeSlot slot, Room room, int misses, int gapHours) {
+        boolean betterThan(Candidate other) {
+            return other == null || misses < other.misses || (misses == other.misses && gapHours < other.gapHours);
+        }
+    }
+
+    private record SearchResult(Candidate candidate, String reason) {}
 
     public Scheduler(Timetable timetable, ConstraintChecker checker, List<Room> rooms, List<SpecialRequest> requests) {
         this.timetable = timetable;
@@ -18,19 +28,43 @@ public class Scheduler {
     }
 
     public void generateTimetable() {
-        failures.clear();
-        warnings.clear();
+        removedByCoordinator.clear();
         for (Session session : timetable.getSessions()) {
             session.clearAssignment();
         }
         for (Session session : schedulingOrder()) {
-            schedule(session);
+            Candidate best = search(session).candidate();
+            if (best != null) timetable.assign(session, best.slot(), best.room(), checker);
         }
+        refreshReports();
+    }
+
+    public void move(Session session, TimeSlot slot, Room room) {
+        timetable.modifyAssignment(session, slot, room, checker);
+        removedByCoordinator.remove(session);
+        refreshReports();
+    }
+
+    public void remove(Session session) {
+        timetable.removeAssignment(session);
+        removedByCoordinator.add(session);
+        refreshReports();
+    }
+
+    private void refreshReports() {
+        failures.clear();
+        warnings.clear();
         for (Session session : timetable.getSessions()) {
             if (session.isAssigned()) {
                 for (String warning : checker.checkSoft(session, session.getAssignedSlot(), session.getAssignedRoom())) {
                     warnings.add(session.getId() + " | " + warning);
                 }
+            } else if (removedByCoordinator.contains(session)) {
+                failures.put(session, "MANUAL: removed by coordinator");
+            } else {
+                SearchResult now = search(session);
+                failures.put(session, now.candidate() == null ? now.reason()
+                        : "AVAILABLE: a valid placement is now free; use option 6 or regenerate");
             }
         }
     }
@@ -79,14 +113,13 @@ public class Scheduler {
         return slots;
     }
 
-    private void schedule(Session session) {
+    private SearchResult search(Session session) {
         Set<String> fixedTimes = requiredValues(session, "FIXED_TIME");
         Set<String> fixedRooms = requiredValues(session, "SPECIFIC_ROOM");
         if (fixedTimes.size() > 1 || fixedRooms.size() > 1) {
             String detail = fixedTimes.size() > 1 ? "HC-08 conflicting fixed times " + fixedTimes
                     : "conflicting required rooms " + fixedRooms;
-            failures.put(session, "CONSTRAINT: " + detail);
-            return;
+            return new SearchResult(null, "CONSTRAINT: " + detail);
         }
 
         List<Room> permittedRooms = rooms.stream()
@@ -95,6 +128,7 @@ public class Scheduler {
         Set<String> timeProblems = new LinkedHashSet<>();
         Set<String> roomProblems = new LinkedHashSet<>();
         boolean hasValidTime = false;
+        Candidate best = null;
         for (TimeSlot slot : candidates(session, fixedTimes)) {
             List<String> timeIssues = checker.checkTime(session, slot);
             if (!timeIssues.isEmpty()) {
@@ -108,13 +142,15 @@ public class Scheduler {
             for (Room room : suitableRooms) {
                 List<String> roomIssues = checker.checkRoom(session, slot, room);
                 if (roomIssues.isEmpty()) {
-                    timetable.assign(session, slot, room, checker);
-                    return;
+                    Candidate candidate = new Candidate(slot, room, checker.preferenceMisses(session, slot, room),
+                            checker.changeInGapHours(session, slot));
+                    if (candidate.betterThan(best)) best = candidate;
                 }
                 roomProblems.addAll(roomIssues);
             }
         }
 
+        if (best != null) return new SearchResult(best, "");
         if (hasValidTime) {
             String need = session.getRequiredRoomType() + " with at least " + session.getCourse().getStudents() + " seats";
             if (!fixedRooms.isEmpty()) {
@@ -122,9 +158,9 @@ public class Scheduler {
             }
             String reason = suitableRooms.isEmpty() ? explainRoomInventory(session, permittedRooms)
                     : String.join("; ", roomProblems);
-            failures.put(session, "NO ROOM: " + need + " (" + reason + ")");
+            return new SearchResult(null, "NO ROOM: " + need + " (" + reason + ")");
         } else {
-            failures.put(session, "CONSTRAINT: " + String.join("; ", timeProblems));
+            return new SearchResult(null, "CONSTRAINT: " + String.join("; ", timeProblems));
         }
     }
 
