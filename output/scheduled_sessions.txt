@@ -1,0 +1,3 @@
+Scheduled sessions (2)
+SENG201-L | Object-Oriented Programming | Year 2 | Dr. Demir (I02) | Monday 12:00-14:00 | B202
+SENG201-T | Object-Oriented Programming | Year 2 | Dr. Demir (I02) | Tuesday 09:00-12:00 | A101

@@ -1,0 +1,3 @@
+SessionID,CourseTitle,Year,InstructorID,InstructorName,TimeSlot,RoomID
+SENG201-L,"Object-Oriented Programming",2,I02,"Dr. Demir","Monday 12:00-14:00",B202
+SENG201-T,"Object-Oriented Programming",2,I02,"Dr. Demir","Tuesday 09:00-12:00",A101
