@@ -11,6 +11,11 @@ A Java console application for automatically generating and managing weekly depa
 | Eren KARAKAŞ | @ErennKarakass |
 | Semih Mertcan İÇYER | @semihicyer |
 
+## Demo Video
+
+Watch our final demo video here: 
+[SENG 271 - Department Course Timetable Management System (Final Demo)](https://youtu.be/aFjRVplvvq0)
+
 ## Requirements
 
 - JDK 21 or JDK 25
